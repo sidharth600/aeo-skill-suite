@@ -16,10 +16,6 @@
     <text x="80" y="128" font-size="64" font-weight="700" fill="#ffffff">RankWatch<tspan dx="18" font-size="26" font-weight="500" fill="#9aa0aa">AEO Skill Suite</tspan></text>
     <rect x="80" y="150" width="120" height="5" rx="2.5" fill="url(#accent)"/>
     <text x="80" y="206" font-size="30" fill="#e6e6e6">Get your brand named in AI answers, and know exactly what to change.</text>
-    <text x="80" y="254" font-size="22" fill="#9aa0aa">ChatGPT · Gemini · Claude · Perplexity · Google AI Mode    |    A plugin for Claude Code, Codex and Cursor</text>
-  </g>
-  <g font-family="'SF Mono', Menlo, Consolas, monospace" font-size="16" fill="#8b8e96">
-    <text x="900" y="60">ChatGPT  ████████████ 100%</text>
-    <text x="900" y="84">Gemini   ████████████ 100%</text>
+    <text x="80" y="254" font-size="22" fill="#9aa0aa">ChatGPT · Gemini · Claude · Perplexity · Google AI Mode   ·   A plugin for Claude Code, Codex and Cursor</text>
   </g>
 </svg>

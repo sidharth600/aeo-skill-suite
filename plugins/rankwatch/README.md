@@ -13,9 +13,8 @@ more often.
   owner-ready action plan with a date to measure again. Every answer drills down to the exact pages AI
   cites, what they say, and the best and next best action with exact steps.
 
-Everything talks to the RankWatch REST API with your RankWatch API key, through the skill's script, so
-there is nothing else to connect. Your assistant needs to be able to run commands (Claude Code,
-Codex, Cursor).
+Everything runs through the RankWatch API with your API key, so there is nothing else to set up. Your
+assistant needs to be able to run commands (Claude Code, Codex or Cursor).
 
 ## Install
 
@@ -39,4 +38,4 @@ the key up from your clipboard. Never paste a key or password into the chat.
 - "How often do ChatGPT and Gemini mention my brand, and who do they recommend instead?"
 - "Write an action plan for my weakest topic."
 
-Full setup steps are in the repository README.
+See the [repository README](../../README.md) for more.

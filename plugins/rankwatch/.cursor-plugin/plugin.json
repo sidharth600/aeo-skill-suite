@@ -2,7 +2,7 @@
   "name": "rankwatch",
   "displayName": "RankWatch AEO Skill Suite",
   "version": "0.7.3",
-  "description": "Measure how AI answer engines mention, cite and shop your brand, and get an owner-ready action plan. Uses the RankWatch API with your RankWatch API key.",
+  "description": "Measure how AI answer engines mention, cite and shop your brand, and get an owner-ready action plan. Signs in with a RankWatch API key you create in your browser.",
   "author": {
     "name": "RankWatch"
   },

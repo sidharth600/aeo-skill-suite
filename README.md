@@ -2,8 +2,6 @@
   <img src="docs/images/banner.svg" alt="RankWatch AEO Skill Suite: get your brand named in ChatGPT, Gemini, Claude, Perplexity and Google AI Mode answers" width="100%"/>
 </p>
 
-<h1 align="center">RankWatch AEO Skill Suite</h1>
-
 <p align="center">
   <b>See how ChatGPT, Gemini, Claude, Perplexity and Google AI Mode talk about your brand,<br/>
   which exact pages they cite instead of you, and what to change so they recommend you.</b>
@@ -51,7 +49,7 @@ codex plugin marketplace add sidharth600/aeo-skill-suite
 codex plugin add rankwatch@rankwatch
 ```
 
-**Cursor and others:** open this folder and paste the [setup prompt](docs/setup-prompt.md).
+**Cursor and others:** clone this repo, open it in your assistant and paste the [setup prompt](docs/setup-prompt.md).
 
 Then say **"Set up RankWatch"**.
 
@@ -68,10 +66,6 @@ Then give your website, brand, country, 3 to 5 competitors and one product or se
 suggests buyer personas, writes up to 10 questions with you, tells you the cost, and after your yes
 creates your first project and shows progress until the answers are in.
 
-| Sign in, with nothing pasted into the chat | Progress while answers come in |
-|---|---|
-| ![The assistant opens RankWatch, the user creates an API key and clicks Copy, and the assistant signs in from the clipboard](docs/images/01-sign-in.png) | ![Progress bars for ChatGPT and Gemini filling to 100 percent, then a summary of how often the brand is named](docs/images/02-progress.png) |
-
 ## Everyday use
 
 Ask in plain words:
@@ -87,7 +81,7 @@ the action items from the chat.
 The skills can also be called directly: `/rankwatch:rankwatch-setup` and `/rankwatch:rankwatch-aeo` in
 Claude Code, `$rankwatch-setup` and `$rankwatch-aeo` in Codex.
 
-## Credits
+## Cost
 
 Reading your results is free. Credits are used only when RankWatch asks AI engines new questions, and
 the assistant always states the cost and waits for your yes.
@@ -127,9 +121,7 @@ password).
 
 See [CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
-## Credits and license
+## License
 
-The AEO method is adapted from [Elmo](https://github.com/elmohq/elmo)'s AEO skill (MIT). The plugin
-layout follows [OpenSEO](https://github.com/every-app/open-seo).
-
-[MIT](LICENSE) © 2026 RankWatch.
+[MIT](LICENSE) © 2026 RankWatch. The AEO method is adapted from [Elmo](https://github.com/elmohq/elmo)'s
+AEO skill (MIT), and the plugin layout follows [OpenSEO](https://github.com/every-app/open-seo).
