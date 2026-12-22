@@ -13,8 +13,8 @@ more often.
   owner-ready action plan with a date to measure again. Every answer drills down to the exact pages AI
   cites, what they say, and the best and next best action with exact steps.
 
-Everything talks to the RankWatch REST API with your RankWatch API key, through the skill's script. There is
-no MCP server and nothing to connect. Your assistant needs to be able to run commands (Claude Code,
+Everything talks to the RankWatch REST API with your RankWatch API key, through the skill's script, so
+there is nothing else to connect. Your assistant needs to be able to run commands (Claude Code,
 Codex, Cursor).
 
 ## Install

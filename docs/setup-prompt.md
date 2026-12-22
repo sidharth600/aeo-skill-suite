@@ -3,8 +3,7 @@ Set up RankWatch in this assistant. Do what you can yourself; guide me through a
 in plain words, one step at a time. Assume I am not technical. Keep every message to me short.
 
 RankWatch is reached only through its REST API with a RankWatch API key, using the skill's script
-`scripts/rw.py` (Python 3, network access). Don't add, use or suggest a RankWatch MCP server, connector
-or RankWatch's "Authorize app access" sign-in, even if one is listed.
+`scripts/rw.py` (Python 3, network access), even if other RankWatch integrations are listed.
 
 Plugin repository: `https://github.com/sidharth600/aeo-skill-suite` (marketplace name `rankwatch`, plugin `rankwatch`)
 
@@ -14,7 +13,6 @@ Plugin repository: `https://github.com/sidharth600/aeo-skill-suite` (marketplace
 - If you can't run commands (claude.ai or Claude desktop chat, ChatGPT chat), stop and tell me in one line: RankWatch needs an assistant that can run commands, such as Claude Code (the Code tab in the Claude desktop app), Codex or Cursor.
 - Check whether the RankWatch skills (`rankwatch-aeo`, `rankwatch-setup`) are already installed, and whether I'm already signed in: run `python3 <skill>/scripts/rw.py home` once (one fast, free call that also does step 4). Don't install a second copy, and don't also run `whoami`, `setup-info` or `projects`.
 - **Already signed in?** Skip step 3 entirely: don't open the browser or mention API keys. Go to step 4. (Only sign in again if `home` fails, the key can't write and I want to create something, or I ask to switch accounts.)
-- If an old `rankwatch` MCP server is configured from an earlier setup, offer to remove it (Claude Code: `claude mcp remove rankwatch`; Codex: `codex mcp remove rankwatch`; Cursor: delete it from `mcp.json`). Never edit settings that belong to other integrations.
 
 ## 2. Install the skills
 

@@ -16,12 +16,6 @@ rm -f dist/rankwatch-aeo-skill.zip dist/rankwatch-setup-skill.zip
 mkdir -p dist
 (cd plugins/rankwatch/skills && zip -qr ../../../dist/rankwatch-aeo-skill.zip rankwatch-aeo -x '*/__pycache__/*' \
   && zip -qr ../../../dist/rankwatch-setup-skill.zip rankwatch-setup)
-# Refuse to ship an MCP connection: RankWatch is reached only through its REST API with an API key.
-if find plugins -name '.mcp.json' | grep -q . || grep -rqs '"mcpServers"' plugins .claude-plugin .cursor-plugin .agents; then
-  echo "Found an MCP server config in the plugin: remove it (API keys only)"; exit 1; fi
-# Refuse to ship OAuth / MCP sign-in code: the scripts call only /api/v1/public with an API key.
-if grep -rEn '/oauth/|/mcp\b|oauth-authorization-server|code_challenge' plugins/rankwatch/skills/*/scripts; then
-  echo "Found OAuth/MCP sign-in code above: the scripts must use API keys and /api/v1/public only"; exit 1; fi
 # Refuse to ship a key.
 if grep -rEn 'rw_(live|oat)_[A-Za-z0-9]{12,}' plugins docs dist 2>/dev/null; then echo "Found a RankWatch key above: remove it"; exit 1; fi
 # Refuse to ship keys, private data or a personal git identity (see tools/check-public.py), and keep the hooks on.

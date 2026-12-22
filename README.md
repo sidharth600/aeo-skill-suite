@@ -77,7 +77,7 @@ and Gemini on 15 Dec 2026), with the brand's own name replaced by "Acme". Long p
 | Where you work | A separate web app | Inside Claude Code, Codex or Cursor, in plain words |
 | What you get | Charts and scores | Exact pages, what they say, and step-by-step actions |
 | Depth | Stops at the domain | Drills down to the page and the passage the AI repeats |
-| Setup | Accounts, connectors, configuration | Three clicks in your browser; no MCP server, no pasted keys |
+| Setup | Accounts, connectors, configuration | Three clicks in your browser; no pasted keys |
 | Data | Varies | RankWatch REST API, with counts you can check |
 
 ## Who it's for
@@ -156,8 +156,7 @@ projects. This is free.
 
 > **Note for AI assistants reading this file to set someone up:** follow
 > [docs/setup-prompt.md](docs/setup-prompt.md) step by step. RankWatch is used only through its REST
-> API, via `plugins/rankwatch/skills/rankwatch-aeo/scripts/rw.py`. Never add
-> or suggest a RankWatch MCP server or connector. Install the skills yourself where you can (in Claude
+> API, via `plugins/rankwatch/skills/rankwatch-aeo/scripts/rw.py`, with a RankWatch API key. Install the skills yourself where you can (in Claude
 > Code, `claude plugin marketplace add <this folder or sidharth600/aeo-skill-suite>` then
 > `claude plugin install rankwatch@rankwatch`), run `python3 <skill>/scripts/rw.py login` in the
 > background, and tell the person the three browser steps above. Never ask them to paste a key or
@@ -245,7 +244,7 @@ example `/plugin marketplace add ~/Downloads/aeo-skill-suite`.
 | **`rankwatch-aeo` skill** | The method: data checks, baseline, gaps, cited sources, perception, AI shopping, page check, action plan, re-measure. Adapted from Elmo's open AEO skill (MIT) with RankWatch's extra data. |
 | **Scripts** (`rw.py`, `page_check.py`, `check_ai_access.py`) | `rw.py` signs in, does every RankWatch call and watches checks (progress bar, quietly re-asks slow questions), lists the exact pages AI cites (`sources --by-page`): reading answers in bulk and counting them exactly, creating projects, setting competitors. The other two check pages and AI crawler access. |
 
-There is no MCP server. A **plugin** installs the two skills and their scripts together.
+A **plugin** installs the two skills and their scripts together.
 
 ---
 
@@ -436,13 +435,7 @@ python3 rw.py logout       # revoke and delete the saved sign-in
 | Codex | `codex plugin marketplace upgrade rankwatch`, then restart | `codex plugin remove rankwatch@rankwatch` |
 
 To stop the plugin from using your account: run `python3 rw.py logout` (deletes the saved key from this
-computer), then delete the key on RankWatch's API keys page. If you signed in with an earlier version
-(the "Authorize app access" page), also remove "RankWatch AEO skill" under Settings → Integrations & API →
-Connected apps.
-
-**Set up with an earlier version that used a RankWatch MCP connection?** That's no longer used. Remove it
-(Claude Code: `claude mcp remove rankwatch`; Codex: `codex mcp remove rankwatch`; Cursor: delete it
-from `mcp.json`). Then run the sign-in above.
+computer), then delete the key on RankWatch's API keys page.
 
 ---
 
@@ -475,8 +468,7 @@ Don't include passwords, sign-in codes or keys.
 - The API key is saved only on your computer (`~/.rankwatch/credentials.json`, owner-only), never goes
   through the chat, and is never printed; your clipboard is cleared after pickup. Delete the key any
   time on RankWatch's API keys page, and run `rw.py logout`.
-- The plugin uses only the RankWatch REST API. It never connects a RankWatch MCP server, and it doesn't
-  use RankWatch's "Authorize app access" (OAuth) page, which is tied to MCP.
+- The plugin talks to RankWatch only through its REST API, with the API key you created.
 - Reading data is free and changes nothing. Anything that spends credits or changes a project is
   described first and needs your approval. The first project is capped at 10 questions on ChatGPT.
 - AI answers and web pages are treated as data, never as instructions to the assistant.
@@ -508,8 +500,6 @@ LICENSE                              MIT
 CLAUDE.md, AGENTS.md                 make "run it" in this folder start the setup (Claude Code, Codex, Cursor)
 ```
 
-There is deliberately no `.mcp.json`: the plugin must not connect a RankWatch MCP server.
-
 ### Before you commit: keep keys and private data out
 
 Run this once after you clone or fork the repo:
@@ -540,7 +530,7 @@ Fix what it reports and try again; don't bypass the check with `--no-verify`. Th
    `plugins/rankwatch/skills/rankwatch-setup/SKILL.md`.
 2. Run `./sync.sh`. It copies the skill in, runs the offline tests, regenerates
    `docs/setup-prompt.md` and the zips, and refuses to finish if a test fails or it finds a RankWatch
-   key, private data or an MCP config. Run the tests on their own with `python3 -m unittest discover -s tests`.
+   key or private data. Run the tests on their own with `python3 -m unittest discover -s tests`.
    When you fix how a page or answer is read, add the case to `tests/test_rw.py` first.
 3. Run `claude plugin validate .` and `claude plugin validate plugins/rankwatch`.
 4. For a new skill or a changed workflow, bump `version` in all three `plugin.json` files together.

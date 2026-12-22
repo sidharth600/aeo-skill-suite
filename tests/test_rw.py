@@ -5,6 +5,7 @@ sync.sh runs them before it rebuilds the zips, so a broken report never ships.
 The answers below are made up (brand "Acme", rival "Bolt"); they only copy the shape of a saved `collect` file.
 """
 import importlib.util
+import re
 import json
 import os
 import subprocess
@@ -187,12 +188,12 @@ class Commands(unittest.TestCase):
 class Safety(unittest.TestCase):
     """The plugin reaches RankWatch only through its REST API with an API key."""
 
-    def test_no_oauth_or_mcp_sign_in(self):
+    def test_every_call_uses_the_public_rest_api(self):
         with open(RW) as f:
             src = f.read()
-        for bad in ("/oauth/", "code_challenge", "oauth-authorization-server"):
-            self.assertNotIn(bad, src)
-        self.assertIn("/api/v1/public", src)
+        self.assertIn('PREFIX = "/api/v1/public"', src)
+        # Every request to the RankWatch server goes through BASE + PREFIX.
+        self.assertEqual(re.findall(r"BASE \+ (?!PREFIX)", src), [])
 
 
 class FirstProjectMessages(unittest.TestCase):
