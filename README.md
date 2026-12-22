@@ -494,6 +494,7 @@ dist/*.zip                           skill zips (generated)
 sync.sh                              runs the tests, then rebuilds the generated files
 tools/check-public.py                refuses keys, private data and personal git identities
 tools/setup-repo.sh, .githooks/      run once after cloning: turns the safety hooks on
+tools/set-repo.sh                    points install commands and links at the repo you publish from
 .github/workflows/public-check.yml   the same check on every push and pull request
 tests/test_rw.py                     offline tests for rw.py (no key, no network, no credits)
 LICENSE                              MIT
@@ -522,7 +523,9 @@ From then on, a commit or push is refused if it contains any of these:
 - a `.env` or credentials file
 - a personal git identity
 
-Fix what it reports and try again; don't bypass the check with `--no-verify`. The same check, without your local list, runs in CI on every push and pull request.
+Fix what it reports and try again; don't bypass the check with `--no-verify`.
+
+Publishing from a different GitHub repo, for example a fork? Run `sh tools/set-repo.sh OWNER/REPO`. It points every install command and link at that repo and rebuilds. The check refuses a push while any file still points at another copy. The same check, without your local list, runs in CI on every push and pull request.
 
 ### Change a skill
 

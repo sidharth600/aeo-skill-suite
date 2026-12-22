@@ -22,6 +22,9 @@ What it refuses, everywhere it looks (zip files are opened):
   - files that hold secrets: .env, *.env, credentials.json, *.jsonl, settings.local.json, keys
   - commits whose author or committer email is not a GitHub no-reply address or one allowed with
     git config --add rankwatch.allowedEmail you@example.com
+  - install commands or links that point at a different copy of this repo than the one it is published
+    from (git config rankwatch.publicRepo, set by tools/set-repo.sh; in CI, the repo being checked),
+    for example a personal fork's address in a pull request to RankWatch's repo
 """
 import io, json, os, re, subprocess, sys, zipfile
 from pathlib import Path
@@ -45,6 +48,7 @@ EMAIL_OK_DOMAINS = ("example.com", "example.org", "example.net", "acme.com", "an
 PHONE = re.compile(r"(?<![\w.+-])(?:\+91[\s-]?[6-9]\d{4}[\s-]?\d{5}|\+\d{1,3}[\s-]\d{3}[\s-]?\d{3}[\s-]?\d{3,4})(?![\w.])")
 LOCAL_PATH = re.compile(r"/Users/(?!Shared\b)[A-Za-z0-9_.-]+|/home/(?!runner\b)[a-z0-9_.-]+/|[A-Z]:\\\\?Users\\\\?[A-Za-z0-9_.-]+")
 BAD_FILE = re.compile(r"(^|/)(\.env|[^/]*\.env|credentials\.json|[^/]*\.jsonl|settings\.local\.json|id_rsa[^/]*|[^/]*\.pem|[^/]*\.p12|\.rankwatch[^/]*)$")
+REPO_REF = re.compile(r"(?:github\.com/|marketplace add )([A-Za-z0-9_.-]+/(?:aeo-skill-suite|rankwatch-aeo))(?![\w-])")
 SKIP_SELF = {"tools/check-public.py"}   # holds the patterns themselves
 
 
@@ -109,6 +113,9 @@ class Checker:
         self.words = [] if ci else private_words()
         allowed = [] if ci else git("config", "--get-all", "rankwatch.allowedEmail").split()
         self.allowed_emails = {e.lower() for e in allowed}
+        repo = os.environ.get("GITHUB_REPOSITORY", "") if ci else git("config", "rankwatch.publicRepo").strip()
+        self.public_repo = repo if repo.lower().endswith(("/aeo-skill-suite", "/rankwatch-aeo")) else ""
+        self.wrong_repo = set()
         self.problems = []
 
     def flag(self, where, what):
@@ -132,6 +139,12 @@ class Checker:
             self.flag(where, f"phone number {m.group(0)}")
         for m in LOCAL_PATH.finditer(t):
             self.flag(where, f"local path {m.group(0)}")
+        if self.public_repo:
+            for m in REPO_REF.finditer(t):
+                if m.group(1).lower() != self.public_repo.lower():
+                    self.wrong_repo.add(m.group(1))
+                    self.flag(where, f"points at {m.group(1)}, but this repo is published as {self.public_repo}. "
+                                     f"Run: sh tools/set-repo.sh {self.public_repo}")
         low = t.lower()
         for w in self.words:
             if w in low:

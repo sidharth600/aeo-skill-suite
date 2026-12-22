@@ -33,6 +33,16 @@ if [ "$ok" = no ]; then
   git config user.email "$addr"
 fi
 
+# Which repo this copy is published from: the original you forked (remote "upstream") if there is one,
+# else origin. Install commands and links must point there; the safety check holds them to it.
+pub=$(git remote get-url upstream 2>/dev/null || git remote get-url origin 2>/dev/null || true)
+pub=$(echo "$pub" | sed -nE 's#.*github\.com[:/]([^/]+/[^/.]+)(\.git)?$#\1#p')
+case "$pub" in
+  */aeo-skill-suite|*/rankwatch-aeo)
+    git config rankwatch.publicRepo "$pub"
+    echo "Published as $pub. If install commands still point elsewhere, run: sh tools/set-repo.sh $pub" ;;
+esac
+
 words="$HOME/.config/rankwatch/private-words.txt"
 if [ ! -f "$words" ]; then
   mkdir -p "$(dirname "$words")"
