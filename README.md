@@ -86,11 +86,13 @@ Claude Code, `$rankwatch-setup` and `$rankwatch-aeo` in Codex.
 Reading your results is free. Credits are used only when RankWatch asks AI engines new questions, and
 the assistant always states the cost and waits for your yes.
 
-| What you do | Credits |
-|---|---|
-| Results, citations, shopping, competitors | Free |
-| 1 question on 1 AI engine, once | 0.5 |
-| First project: up to 10 questions on ChatGPT, once | about 5 to 7 |
+| What you do | Credits | Price |
+|---|---|---|
+| Results, citations, shopping, competitors | Free | Free |
+| 1 question on 1 AI engine, once | 0.5 | from $0.0185 |
+| First project: up to 10 questions on ChatGPT, once | about 5 to 7 | from about $0.19 to $0.26 |
+
+New accounts start on a free trial with credits, so the first project costs nothing.
 
 ## Privacy
 
