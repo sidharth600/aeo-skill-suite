@@ -1,0 +1,19 @@
+name: Safety check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: No keys or private data in the files
+        run: python3 tools/check-public.py --ci
+      - name: No keys or private data in the new commits
+        env:
+          RANGE: ${{ github.event_name == 'pull_request' && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || format('{0}..{1}', github.event.before, github.sha) }}
+        run: python3 tools/check-public.py --range "$RANGE" --ci
+      - name: Offline tests
+        run: python3 -m unittest discover -s tests -q

@@ -1,0 +1,8 @@
+{
+  "name": "rankwatch",
+  "owner": { "name": "RankWatch", "url": "https://www.rankwatch.com" },
+  "description": "RankWatch's Codex plugin marketplace.",
+  "plugins": [
+    { "name": "rankwatch", "source": "./plugins/rankwatch", "description": "Find out how ChatGPT, Gemini, Claude, Perplexity and Google AI Mode talk about your brand, and get a precise action plan to show up more. Sign in once in your browser to create a RankWatch API key; the free trial includes credits. No MCP server.", "category": "Productivity" }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "rankwatch",
+  "displayName": "RankWatch AEO Skill Suite",
+  "version": "0.7.3",
+  "description": "Measure how AI answer engines mention, cite and shop your brand, check your pages, and get an owner-ready action plan. Uses the RankWatch API with your RankWatch API key (created in your browser at sign-in); no MCP server.",
+  "author": {
+    "name": "RankWatch",
+    "url": "https://www.rankwatch.com"
+  },
+  "homepage": "https://www.rankwatch.com",
+  "license": "MIT",
+  "keywords": [
+    "aeo",
+    "geo",
+    "ai-visibility",
+    "ai-search",
+    "chatgpt",
+    "gemini",
+    "perplexity",
+    "ai-shopping",
+    "citations",
+    "seo"
+  ],
+  "privacyPolicyUrl": "https://www.rankwatch.com/en/rankwatch-terms-and-conditions.html#scroll-privacy"
+}

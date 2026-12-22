@@ -1,0 +1,9 @@
+# persona | keywords found in the prompt | value (high/medium/low)
+Working mother | breast pump, working mom | high
+Parent checking an infant's health | thermometer | high
+Safety-focused parent | baby monitor | medium
+Parent tracking growth | baby scale | low
+Newborn care | nail file, nasal aspirator, newborn | low
+Feeding-prep parent | sterilizer, steriliser | medium
+Patient or caregiver | chemotherapy, patient, wound | medium
+Everyday shaver buyer | shaver | medium

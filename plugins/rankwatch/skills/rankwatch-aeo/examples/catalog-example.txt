@@ -1,0 +1,9 @@
+# keyword(s) | sells in India (yes/no/partial) | evidence (the brand's sitemap, 10 Dec 2026)
+breast pump | yes | /c-m-mo/breast-pumps-care/breast-pumps (incl. wearable, hands-free)
+baby monitor, monitor | yes | /c-m-mo/baby-monitors-thermometers/baby-monitors
+thermometer | yes | /c-m-mo/baby-monitors-thermometers/baby-thermometers
+sterilizer, steriliser | yes | /c-m-mo/bottle-warmers-sterilizers/baby-bottle-sterilizers
+shaver | yes | men's shaving range
+nail file, nail | partial | /c-m-mo/baby-care/manicure-sets (manicure set; electric file not confirmed)
+baby scale, scale | partial | /c-m-mo/basic-health/scales (verify it is a baby scale)
+nasal aspirator, aspirator | no | no page in sitemap

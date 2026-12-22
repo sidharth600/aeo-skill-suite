@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuse a push that would publish keys, private data or a personal git identity. See tools/check-public.py.
+exec python3 "$(git rev-parse --show-toplevel)/tools/check-public.py" --push "$1"

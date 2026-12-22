@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuse a commit that would add keys, private data or a personal git identity. See tools/check-public.py.
+exec python3 "$(git rev-parse --show-toplevel)/tools/check-public.py" --staged

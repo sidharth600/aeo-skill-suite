@@ -1,0 +1,46 @@
+{
+  "name": "rankwatch",
+  "version": "0.7.3",
+  "description": "Measure how AI answer engines mention, cite and shop your brand, check your pages, and get an owner-ready action plan.",
+  "author": {
+    "name": "RankWatch",
+    "url": "https://www.rankwatch.com"
+  },
+  "homepage": "https://www.rankwatch.com",
+  "license": "MIT",
+  "keywords": [
+    "aeo",
+    "geo",
+    "ai-visibility",
+    "ai-search",
+    "chatgpt",
+    "gemini",
+    "perplexity",
+    "ai-shopping",
+    "citations",
+    "seo"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "RankWatch AEO Skill Suite",
+    "shortDescription": "Get recommended by AI.",
+    "longDescription": "See how often ChatGPT, Gemini and other AI answers name your brand, which pages they cite instead, and which shops they send buyers to. Then get an action plan that checks your own pages first, so it never asks you to add something that is already there.",
+    "developerName": "RankWatch",
+    "category": "Productivity",
+    "capabilities": [
+      "AI visibility audit",
+      "AI citations",
+      "AI shopping",
+      "Action plans"
+    ],
+    "websiteURL": "https://www.rankwatch.com",
+    "defaultPrompt": [
+      "Set up RankWatch for my website and tell me what it will cost before creating anything.",
+      "How often do ChatGPT and Gemini mention my brand, and who do they recommend instead?",
+      "Which pages do AI answers cite for my products, and do they mention us?",
+      "Write an action plan for my weakest topic, checking my own pages first."
+    ],
+    "privacyPolicyURL": "https://www.rankwatch.com/en/rankwatch-terms-and-conditions.html#scroll-privacy",
+    "termsOfServiceURL": "https://www.rankwatch.com/en/rankwatch-terms-and-conditions.html"
+  }
+}
