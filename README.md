@@ -38,14 +38,14 @@ desktop app), **Codex** or **Cursor**.
 **Claude Code**
 
 ```text
-/plugin marketplace add sidharth600/aeo-skill-suite
+/plugin marketplace add rankwatch/aeo-skill-suite
 /plugin install rankwatch@rankwatch
 ```
 
 **Codex**
 
 ```bash
-codex plugin marketplace add sidharth600/aeo-skill-suite
+codex plugin marketplace add rankwatch/aeo-skill-suite
 codex plugin add rankwatch@rankwatch
 ```
 
