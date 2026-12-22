@@ -129,7 +129,7 @@ the RankWatch REST API directly with that key. Nothing to connect, and nothing t
 
 ## Start here (about 3 minutes)
 
-Open this folder (or the unzipped `rankwatch-aeo` folder) in Claude Code (or the Code tab of the
+Open this folder (or the unzipped `aeo-skill-suite` folder) in Claude Code (or the Code tab of the
 Claude desktop app), Codex or Cursor and say:
 
 ```text
@@ -158,7 +158,7 @@ projects. This is free.
 > [docs/setup-prompt.md](docs/setup-prompt.md) step by step. RankWatch is used only through its REST
 > API, via `plugins/rankwatch/skills/rankwatch-aeo/scripts/rw.py`. Never add
 > or suggest a RankWatch MCP server or connector. Install the skills yourself where you can (in Claude
-> Code, `claude plugin marketplace add <this folder or sidharth600/rankwatch-aeo>` then
+> Code, `claude plugin marketplace add <this folder or sidharth600/aeo-skill-suite>` then
 > `claude plugin install rankwatch@rankwatch`), run `python3 <skill>/scripts/rw.py login` in the
 > background, and tell the person the three browser steps above. Never ask them to paste a key or
 > password into the chat. End with the setup prompt's short handoff (80 words or fewer): what to do
@@ -168,13 +168,13 @@ projects. This is free.
 
 | You use | Do this |
 |---|---|
-| **Claude Code** | `/plugin marketplace add sidharth600/rankwatch-aeo`, then `/plugin install rankwatch@rankwatch`, then say "Set up RankWatch". [Details](#claude-code) |
-| **Codex** | `codex plugin marketplace add sidharth600/rankwatch-aeo`, then `codex plugin add rankwatch@rankwatch`, restart, then say "Set up RankWatch". [Details](#codex) |
+| **Claude Code** | `/plugin marketplace add sidharth600/aeo-skill-suite`, then `/plugin install rankwatch@rankwatch`, then say "Set up RankWatch". [Details](#claude-code) |
+| **Codex** | `codex plugin marketplace add sidharth600/aeo-skill-suite`, then `codex plugin add rankwatch@rankwatch`, restart, then say "Set up RankWatch". [Details](#codex) |
 | **Cursor** | Open this folder and paste the [setup prompt](docs/setup-prompt.md). [Details](#cursor-and-other-assistants) |
 | **Claude desktop chat, claude.ai or ChatGPT chat** | Not supported: these can't run the script. Use the Code tab in the Claude desktop app instead. |
 
-Before the GitHub repository is public, unzip `rankwatch-aeo.zip` and use the folder's path instead
-of `sidharth600/rankwatch-aeo`, for example `/plugin marketplace add ~/Downloads/rankwatch-aeo`.
+To install from a downloaded copy, use the folder's path instead of `sidharth600/aeo-skill-suite`, for
+example `/plugin marketplace add ~/Downloads/aeo-skill-suite`.
 
 ---
 
@@ -259,7 +259,7 @@ Works in the terminal, in an IDE, and in the **Code** tab of the Claude desktop 
 Claude Code:
 
 ```text
-/plugin marketplace add sidharth600/rankwatch-aeo
+/plugin marketplace add sidharth600/aeo-skill-suite
 /plugin install rankwatch@rankwatch
 ```
 
@@ -271,7 +271,7 @@ The skills are `/rankwatch:rankwatch-setup` and `/rankwatch:rankwatch-aeo`.
 Run these in your terminal (or ask Codex to):
 
 ```bash
-codex plugin marketplace add sidharth600/rankwatch-aeo
+codex plugin marketplace add sidharth600/aeo-skill-suite
 codex plugin add rankwatch@rankwatch
 ```
 

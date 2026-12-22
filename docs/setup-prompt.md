@@ -6,7 +6,7 @@ RankWatch is reached only through its REST API with a RankWatch API key, using t
 `scripts/rw.py` (Python 3, network access). Don't add, use or suggest a RankWatch MCP server, connector
 or RankWatch's "Authorize app access" sign-in, even if one is listed.
 
-Plugin repository: `https://github.com/sidharth600/rankwatch-aeo` (marketplace name `rankwatch`, plugin `rankwatch`)
+Plugin repository: `https://github.com/sidharth600/aeo-skill-suite` (marketplace name `rankwatch`, plugin `rankwatch`)
 
 ## 1. Check this assistant
 
@@ -18,10 +18,10 @@ Plugin repository: `https://github.com/sidharth600/rankwatch-aeo` (marketplace n
 
 ## 2. Install the skills
 
-If I have the `rankwatch-aeo` folder or its unzipped zip on this computer (it contains `.claude-plugin/marketplace.json`), use that folder's full path everywhere below instead of `sidharth600/rankwatch-aeo`.
+If I have the `aeo-skill-suite` folder or its unzipped zip on this computer (it contains `.claude-plugin/marketplace.json`), use that folder's full path everywhere below instead of `sidharth600/aeo-skill-suite`.
 
-- **Claude Code:** run these yourself in the shell: `claude plugin marketplace add sidharth600/rankwatch-aeo`, then `claude plugin install rankwatch@rankwatch`. If you can't, ask me to type `/plugin marketplace add sidharth600/rankwatch-aeo` and `/plugin install rankwatch@rankwatch`. Then ask me to type `/reload-plugins` (you can't run slash commands).
-- **Codex:** `codex plugin marketplace add sidharth600/rankwatch-aeo`, `codex plugin add rankwatch@rankwatch`, then restart Codex. If a command is rejected, check `codex plugin --help`; subcommands differ between versions.
+- **Claude Code:** run these yourself in the shell: `claude plugin marketplace add sidharth600/aeo-skill-suite`, then `claude plugin install rankwatch@rankwatch`. If you can't, ask me to type `/plugin marketplace add sidharth600/aeo-skill-suite` and `/plugin install rankwatch@rankwatch`. Then ask me to type `/reload-plugins` (you can't run slash commands).
+- **Codex:** `codex plugin marketplace add sidharth600/aeo-skill-suite`, `codex plugin add rankwatch@rankwatch`, then restart Codex. If a command is rejected, check `codex plugin --help`; subcommands differ between versions.
 - **Cursor or anything else that can run commands:** use the folder directly: the skills are in `plugins/rankwatch/skills/`. Read `rankwatch-aeo/SKILL.md` from there when I ask for RankWatch work.
 
 The plugin adds skills only. There's nothing to connect.

@@ -22,11 +22,11 @@ Codex, Cursor).
 In Claude Code:
 
 ```text
-/plugin marketplace add sidharth600/rankwatch-aeo
+/plugin marketplace add sidharth600/aeo-skill-suite
 /plugin install rankwatch@rankwatch
 ```
 
-In Codex: `codex plugin marketplace add sidharth600/rankwatch-aeo`, `codex plugin add rankwatch@rankwatch`,
+In Codex: `codex plugin marketplace add sidharth600/aeo-skill-suite`, `codex plugin add rankwatch@rankwatch`,
 then restart.
 
 Then say **"Set up RankWatch"**. RankWatch opens in your browser: create your account or log in, click
